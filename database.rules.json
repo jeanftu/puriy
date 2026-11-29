@@ -13,6 +13,67 @@
         "$key": {
           ".validate": "$key.matches(/^(embarque|llegada|reserva|hotel)_(mateo|valeria|diego|camila)$/) && newData.hasChildren(['student', 'cp', 'at']) && newData.child('cp').isNumber() && newData.child('at').isNumber() && newData.child('student').isString()"
         }
+      },
+      "v2": {
+        ".write": true,
+        ".validate": "newData.hasChild('meta')",
+        "meta": {
+          ".validate": "newData.hasChildren(['version', 'seededAt'])"
+        },
+        "trips": {
+          "$t": {
+            ".validate": "$t.length < 40 && newData.hasChildren(['name', 'start', 'end', 'cap', 'price', 'status']) && newData.child('name').isString() && newData.child('name').val().length <= 120 && newData.child('cap').isNumber() && newData.child('price').isNumber()"
+          }
+        },
+        "students": {
+          "$s": {
+            ".validate": "$s.length < 40 && newData.hasChildren(['first', 'last', 'dni', 'trip']) && newData.child('dni').isString() && newData.child('dni').val().matches(/^[0-9]{8}$/) && newData.child('first').val().length <= 80 && newData.child('last').val().length <= 80"
+          }
+        },
+        "docs": {
+          "$s": {
+            "$type": {
+              ".validate": "$type.matches(/^(dni|aut|med|seg)$/) && newData.hasChild('s') && newData.child('s').val().matches(/^(revision|ok|observado)$/)"
+            }
+          }
+        },
+        "payments": {
+          "$p": {
+            ".validate": "newData.hasChildren(['sid', 'trip', 'amount', 'status', 'at']) && newData.child('amount').isNumber() && newData.child('amount').val() > 0 && newData.child('amount').val() < 100000"
+          }
+        },
+        "scans": {
+          "$t": {
+            "$cp": {
+              "$s": {
+                ".validate": "$cp.matches(/^cp[0-9]+$/) && newData.hasChild('at') && newData.child('at').isNumber()"
+              }
+            }
+          }
+        },
+        "incidents": {
+          "$i": {
+            ".validate": "newData.hasChildren(['trip', 'type', 'desc', 'at', 'status']) && newData.child('desc').isString() && newData.child('desc').val().length <= 1000"
+          }
+        },
+        "msgs": {
+          "$m": {
+            ".validate": "newData.hasChildren(['trip', 'text', 'at']) && newData.child('text').isString() && newData.child('text').val().length <= 1000"
+          }
+        },
+        "help": {
+          "$h": {
+            ".validate": "newData.hasChildren(['sid', 'trip', 'at', 'status'])"
+          }
+        },
+        "surveys": {
+          "$r": {
+            ".validate": "newData.hasChildren(['trip', 'stars', 'at']) && newData.child('stars').isNumber() && newData.child('stars').val() >= 1 && newData.child('stars').val() <= 5"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
       }
     }
   }

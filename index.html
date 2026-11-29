@@ -40,25 +40,31 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0F4C5C"/><path d="M7 24c4-10 9-4 12-10s4-6 6.5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 4.2"/><circle cx="25.5" cy="8" r="3" fill="#E09F3E"/></svg>
     <h1>puriy</h1>
   </header>
-  <p class="lead">Una plataforma con pasaporte QR para agencias de turismo escolar. Los padres inscriben y pagan en cuotas desde el celular, el colegio ve inscritos y pagos en tiempo real, y durante el viaje cada alumno lleva una tarjeta QR que avisa a su familia en cada embarque y llegada.</p>
-  <p class="note">Proyecto académico del curso de Administración Estratégica (FII, UNMSM). Todos los nombres, viajes y cifras de esta demo son ficticios.</p>
+  <p class="lead">La plataforma para agencias de turismo escolar: inscripción y documentos en línea, cuotas con cobranza y conciliación automáticas, y durante el viaje una tarjeta QR por alumno que avisa a su familia en cada punto de control.</p>
+  <p class="note">Proyecto académico del curso de Administración Estratégica (FII, UNMSM). Todos los nombres, viajes y cifras de esta demo son ficticios. Los datos se comparten en vivo entre todas las personas que la abren.</p>
 
   <section aria-labelledby="h-probar" style="display:flex;flex-direction:column;gap:14px">
     <h2 id="h-probar">Pruébalo</h2>
     <div class="cards">
-      <a class="card" href="demo/"><b>Demo en vivo</b><span>La app del padre y el panel de la agencia, lado a lado. Simula el escaneo de cada tarjeta QR y mira cómo reaccionan.</span><em>Abrir la demo →</em></a>
-      <a class="card" href="demo/#coordinador"><b>Vista de la coordinadora</b><span>Ábrela en el celular: registra embarques y avanza los puntos de control. La pantalla del proyector se actualiza sola.</span><em>Abrir en el celular →</em></a>
-      <a class="card" href="prototipo/"><b>App del padre</b><span>El prototipo de la vista del padre: viaje en curso, cuotas, documentos y pasaporte de sellos.</span><em>Ver el prototipo →</em></a>
+      <a class="card" href="app/#agencia/resumen"><b>Agencia</b><span>Resumen, viajes, pasajeros, documentos, finanzas, operación, evaluación y tarjetas QR.</span><em>Abrir el panel →</em></a>
+      <a class="card" href="app/#apoderado/mateo"><b>Apoderado</b><span>Paga cuotas, sube documentos, sigue el viaje en vivo y evalúa el servicio.</span><em>Ver como familia →</em></a>
+      <a class="card" href="app/#coordinador/paracas"><b>Coordinador</b><span>Ábrela en el celular: escanea tarjetas QR, toma asistencia, envía avisos y reporta incidencias.</span><em>Abrir en el celular →</em></a>
+      <a class="card" href="app/#estudiante/diego"><b>Estudiante</b><span>Su itinerario, su tarjeta QR, el pasaporte de sellos y el botón «Necesito ayuda».</span><em>Ver como alumno →</em></a>
+      <a class="card" href="app/#presentacion"><b>Presentación</b><span>La app del padre y el panel de la agencia lado a lado, para el proyector.</span><em>Abrir la demo →</em></a>
     </div>
   </section>
 
   <section aria-labelledby="h-como" style="display:flex;flex-direction:column;gap:12px">
-    <h2 id="h-como">Cómo probar la demo entre dos pantallas</h2>
+    <h2 id="h-como">Guía de prueba (con dos o tres celulares)</h2>
     <ol>
-      <li>En la laptop, abre la <a href="demo/">demo</a> en la vista Proyector.</li>
-      <li>En tu celular, abre la <a href="demo/#coordinador">vista de la coordinadora</a> y toca <b>Registrar</b> junto a un alumno.</li>
-      <li>En la laptop aparece el aviso para la familia y el contador de "A bordo" sube. Con los cuatro, el panel marca 42 de 42.</li>
-      <li>Para empezar de nuevo, en la vista de la coordinadora toca <b>Reiniciar</b>.</li>
+      <li><b>Cobranza:</b> en el celular A abre la vista <a href="app/#apoderado/diego">Apoderado de Diego</a> y paga su cuota vencida. En la laptop, <a href="app/#agencia/finanzas">Finanzas</a> recibe el pago al instante y la morosidad baja.</li>
+      <li><b>Conciliación:</b> paga otra cuota por transferencia (adjunta cualquier foto). En Finanzas aparece «Por conciliar»; al conciliarla, el padre recibe la confirmación.</li>
+      <li><b>Documentos:</b> desde un apoderado del viaje a Cusco, sube un documento faltante. En <a href="app/#agencia/documentos">Documentos</a> valídalo u obsérvalo: la familia ve el resultado y el motivo.</li>
+      <li><b>Inscripción:</b> en <a href="app/#agencia/pasajeros">Pasajeros</a> registra un alumno a pocos días de la salida: el recargo por inscripción tardía se aplica solo.</li>
+      <li><b>Viaje en curso:</b> en el celular B abre <a href="app/#coordinador/paracas">Coordinador</a>, toca «Escanear tarjeta QR» y apunta a una tarjeta de <a href="app/#agencia/tarjetas/paracas">Tarjetas QR</a>. El padre recibe el aviso y el panel suma «a bordo».</li>
+      <li><b>Emergencia:</b> en el celular C abre <a href="app/#estudiante/diego">Estudiante</a> y toca «Necesito ayuda». La coordinadora y la agencia reciben la alerta con su ficha médica.</li>
+      <li><b>Cierre:</b> reporta y resuelve una incidencia, envía un aviso a las familias y responde la <a href="app/#encuesta/paracas">encuesta</a>. Todo aparece en <a href="app/#agencia/evaluacion">Evaluación</a>.</li>
+      <li>Para empezar de cero: botón <b>Restaurar datos de ejemplo</b> en la barra lateral de la agencia.</li>
     </ol>
   </section>
 
@@ -66,11 +72,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
     <h2 id="h-feedback">Tu opinión</h2>
     <p>Respóndelas en el grupo del equipo, con el número de la pregunta:</p>
     <ol>
-      <li>¿Se entiende qué hace Puriy en los primeros 10 segundos de la demo?</li>
-      <li>¿Qué vista te parece más convincente: la del padre o la de la agencia?</li>
+      <li>¿Se entiende qué hace Puriy en los primeros 10 segundos?</li>
+      <li>¿Qué parte le ahorraría más trabajo a una agencia: cobranza, documentos u operación?</li>
       <li>¿Algo se ve confuso, lento o difícil de leer en tu celular?</li>
       <li>¿Qué le preguntaría un inversionista o un colegio al ver esta demo?</li>
     </ol>
+    <p style="font-size:14px;color:var(--muted)">¿Buscas la primera versión, solo con escaneos QR? Está en <a href="v1/">v1</a>.</p>
   </section>
 
   <footer>Puriy · Viajes escolares sin preocupaciones</footer>
